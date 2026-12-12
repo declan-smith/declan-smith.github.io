@@ -20,21 +20,28 @@ main {
 }
 
 .registration {
+    /* Mirror the short outer arms at each corner. */
+    --outer-arm: 11px;
+    --edge-gap: calc(var(--registration-mark-inset) - var(--outer-arm));
     position: absolute;
-    top: var(--registration-mark-inset);
-    left: var(--registration-mark-inset);
+    top: var(--edge-gap);
+    left: var(--edge-gap);
     width: var(--registration-mark-size);
     height: var(--registration-mark-size);
-    transform: translate(-50%, -50%);
+    transform: scale(var(--flip-x, 1), var(--flip-y, 1));
     pointer-events: none;
 }
 
 .registration.right {
-    left: calc(100% - var(--registration-mark-inset));
+    left: auto;
+    right: var(--edge-gap);
+    --flip-x: -1;
 }
 
 .registration.bottom {
-    top: calc(100% - var(--registration-mark-inset));
+    top: auto;
+    bottom: var(--edge-gap);
+    --flip-y: -1;
 }
 
 .registration::before,
@@ -42,20 +49,22 @@ main {
     content: "";
     position: absolute;
     inset: 0;
-    margin: auto;
     background: var(--registration-mark-color);
 }
 
 .registration::before {
+    top: var(--outer-arm);
     height: var(--registration-mark-thickness);
 }
 
 .registration::after {
+    left: var(--outer-arm);
     width: var(--registration-mark-thickness);
 }
 
 @media (max-width: 78rem) {
-    #about {
+    .registration {
+        --outer-arm: 7px;
         --registration-mark-size: 22px;
         --registration-mark-inset: 20px;
     }
