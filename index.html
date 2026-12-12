@@ -3,39 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Portfolio</title>
+    <title>Declan Smith | Mechanical Engineering Portfolio</title>
     <link rel="icon" href="favicon.ico">
+    <script src="js/site.js"></script>
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/home.css">
-    <script src="js/site.js" defer></script>
     <script src="js/projects.js" defer></script>
 </head>
 <body class="home">
     <header></header>
 
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
+    <main>
+        <section id="about" aria-labelledby="name">
+            <div class="container intro">
+                <h1 id="name">Declan Smith</h1>
+                <p class="discipline">Mechanical Engineering Portfolio</p>
                 <div class="bio">
                     <p>Final-year Mechanical Engineering student specializing in mechatronics, with a minor in Electrical Engineering.</p>
-
-                    <p>Strong interest in the designing, building, and testing of mechanical systems with integrated control. Emphasizing hands-on problem solving and practical engineering work.</p>
-
-                    <a href="Declan_Smith_Resume.pdf" class="resume-button" download>Download Resume (PDF)</a>
+                    <p>Interested in the design, development and testing of mechanical systems with integrated control.</p>
+                </div>
+                <div class="intro-actions">
+                    <a class="button button-primary" href="Declan_Smith_Resume.pdf" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                        </svg>
+                        Download Resume
+                    </a>
+                    <a class="button" href="#projects">
+                        View Projects
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <p>Click any project to view more details. More projects are on the way.</p>
-            <div class="projects-grid">
-            </div>
-        </div>
-    </section>
+        <section id="projects" class="container" aria-labelledby="projects-title">
+            <h2 class="section-title" id="projects-title">Projects</h2>
+            <p>Selected work in mechanical design, fluid systems and mechatronics.</p>
+            <div class="projects-grid"></div>
+        </section>
+    </main>
 
     <footer id="contact"></footer>
 </body>

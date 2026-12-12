@@ -1,21 +1,33 @@
 const projects = [
     {
-        title: "Mechatronics Application",
-        description: "Multi object collection, sorting and storage enabled transporter. With Mecanum drive, QEI, and PID controls.",
-        tags: ["Fusion360", "Embedded C"],
+        category: "Mechatronics Application",
+        title: "Fuel Harvester Transporter",
+        description: "A competition robot that collects, sorts and stores canisters and fuel deposits using a Mecanum drive, encoder feedback (QEI) and PID control.",
+        tags: ["Fusion 360", "Embedded C", "PID Control"],
         image: "projects/fuel-harvester-transporter/transporter-preview.png",
         url: "projects/fuel-harvester-transporter/index.html",
         visible: true,
         order: 10
     },
     {
-        title: "Introduction to Mechatronics",
-        description: "Object collection and autonomous colour based sorting. Implementing compact and efficient design with sophisticated control algorithms for a high performance robot.",
-        tags: ["Fusion360", "Python", "JavaScript"],
-        image: "projects/fuel-harvester/harvester.png",
-        url: "construction.html",
-        visible: false,
+        category: "Introduction to Mechatronics",
+        title: "Ore Harvester Transporter",
+        description: "A competition robot that collects and sorts ore by colour using a rotating drum, an Archimedes screw and a servo-operated chute.",
+        tags: ["Fusion 360", "Colour Sensing", "3D Printing"],
+        image: "projects/ore-harvester-transporter/ore-harvester.png",
+        url: "projects/ore-harvester-transporter/index.html",
+        visible: true,
         order: 20
+    },
+    {
+        category: "Sustainable Energy Systems Design",
+        title: "Pelton Wheel Hoist",
+        description: "A water-powered hoist that lifted 4.54 kg through 30 cm in 2.2 seconds using a single-jet Pelton wheel and a 4:1 pulley system.",
+        tags: ["Fluid Mechanics", "MATLAB", "3D Printing"],
+        image: "projects/pelton-wheel-hoist/hoist-assembly.jpg",
+        url: "projects/pelton-wheel-hoist/index.html",
+        visible: true,
+        order: 30
     },
     {
         title: "Wall Following and Collision Detecting Rover",
@@ -24,7 +36,7 @@ const projects = [
         image: "",
         url: "construction.html",
         visible: false,
-        order: 30
+        order: 40
     },
     {
         title: "Ratcheting Screwdriver",
@@ -33,24 +45,29 @@ const projects = [
         image: "projects/ratcheting-screwdriver/screwdriver-assembly.png",
         url: "construction.html",
         visible: false,
-        order: 40
+        order: 50
     }
 ];
 
 function projectCard(project) {
     const preview = project.image
-        ? `<img src="${project.image}" alt="${project.title}">`
-        : '<div class="project-image">Project Image 3</div>';
+        ? `<div class="project-preview"><img src="${project.image}" alt=""></div>`
+        : "";
+    const category = project.category ? `<p class="category">${project.category}</p>` : "";
     const tags = project.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
 
     return `
-        <a href="${project.url}" class="project-card">
+        <a href="${project.url}" class="project-card" aria-label="View project: ${project.title}">
             ${preview}
             <div class="project-content">
+                ${category}
                 <h3>${project.title}</h3>
-                <p>${project.description}</p>
+                <p class="description">${project.description}</p>
                 <div class="project-tags">${tags}</div>
-                <span class="see-more">See More →</span>
+                <span class="view-project">
+                    View project
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </span>
             </div>
         </a>`;
 }

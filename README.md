@@ -1,14 +1,20 @@
 # declansmith.ca
 
-GitHub Pages serves these files directly. Open index.html in a browser to preview the pages. Use a local HTTP server to test shared theme storage across pages.
+GitHub Pages serves these files directly. Open index.html in a browser for a quick preview. Use a local HTTP server from this directory to test navigation and shared theme storage under one origin. No build step is required.
+
+## Shared design
+
+- css/site.css defines the two palettes, Inter typography, spacing, navigation, buttons, tags and footer. The Latin variable font and its license are in fonts/.
+- js/site.js restores the saved theme before paint and builds the header and footer. Load it in the head before the stylesheets. Each page needs a header, a main element and a footer with id="contact". The home body class keeps navigation on the homepage. Other pages receive a back link inside main.
+- css/home.css, css/projects.css and css/construction.css style the corresponding layouts.
 
 ## Add a project
 
 1. Create projects/your-project/index.html and keep its images, videos and documents alongside it. Use lowercase names with hyphens.
-2. Copy the page shell from an existing project. Keep the empty header and footer for js/site.js. All pages share header and footer sizing in css/site.css. The home class selects homepage navigation. The detail class preserves the transporter layout's rounded tags.
-3. Add a record in js/projects.js. Set visible to true to publish the card and use a lower order number to put it earlier. Paths are relative to the homepage. Hidden records and assets remain public.
-4. Check both themes and the 768px and 900px breakpoints. Use css/site.css for shared variables and components, css/projects.css for project layouts, and the home and construction stylesheets for those pages.
+2. Copy an existing project page and update its title, image descriptions and content. Choose the project-hero, metrics, two-column, project-section, image-gallery, summary-card, contribution-card and callout-box layouts as needed.
+3. Add a record to js/projects.js with title, description, tags, image, url, visible and order. The category is optional. Paths are relative to the homepage. Lower order numbers appear first. Hidden cards are excluded from the grid, but their files remain public.
+4. Check light and dark themes, navigation by keyboard, and narrow, tablet and desktop layouts. One published project uses a wide card on larger screens. Additional cards automatically form a grid.
 
 ## Existing links
 
-Keep CNAME and the original resume URL. Root PNGs are compatibility copies for existing image links. New pages should use the files under projects only. The numbered HTML files redirect old bookmarks. Projects 2 and 3 originally contained identical placeholder content, so they share a destination until separate pages are ready.
+Keep CNAME and the original resume URL. Root PNGs preserve existing image links. New pages should reference the copies under projects/. The numbered HTML files redirect old bookmarks. Projects 2 and 3 originally contained identical placeholder content, so they share a destination until separate pages are ready.

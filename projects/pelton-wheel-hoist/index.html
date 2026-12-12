@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelton Wheel Hoist - Declan Smith</title>
+    <link rel="icon" href="../../favicon.ico">
+    <script src="../../js/site.js"></script>
+    <link rel="stylesheet" href="../../css/site.css">
+    <link rel="stylesheet" href="../../css/projects.css">
+</head>
+<body>
+    <header></header>
+
+    <main class="container">
+        <section class="project-hero">
+            <div class="project-intro">
+                <h1 class="project-title">Pelton Wheel Hoist</h1>
+                <p class="project-subtitle">
+                    Water-powered hoist designed to lift a 4.54 kg load through 30 cm in the
+                    shortest possible time using a single water jet, a Pelton wheel, and a pulley system.
+                </p>
+                <div class="project-meta">
+                    <span><strong>Date:</strong> December 2026</span>
+                    <span><strong>Role:</strong> Lead contributor</span>
+                    <span><strong>Duration:</strong> 4-month project</span>
+                    <span><strong>Type:</strong> Hydraulic power transmission system</span>
+                </div>
+                <div class="project-tags">
+                    <span class="tag">Fluid Mechanics</span>
+                    <span class="tag">MATLAB</span>
+                    <span class="tag">Mechanical Design</span>
+                    <span class="tag">3D Printing</span>
+                </div>
+            </div>
+            <figure>
+                <a class="drawing-link" href="hoist-assembly.jpg">
+                    <img class="hero-image" src="hoist-assembly.jpg" width="985" height="697"
+                        alt="Assembly drawing showing the vertical Pelton wheel, horizontal shaft and pulleys on a braced timber frame">
+                    <span>View full-size assembly drawing</span>
+                </a>
+            </figure>
+        </section>
+
+        <dl class="metrics" aria-label="Final lift test">
+            <div>
+                <dt>Mass lifted</dt>
+                <dd>4.54 kg</dd>
+            </div>
+            <div>
+                <dt>Vertical travel</dt>
+                <dd>30 cm</dd>
+            </div>
+            <div>
+                <dt>Final lift time</dt>
+                <dd>2.2 s</dd>
+            </div>
+        </dl>
+
+        <div class="two-column">
+            <div class="summary-card">
+                <h2>Why this project matters</h2>
+                <p>
+                    The water supply came through a 15.24 m garden hose, and the hoist had to
+                    fit inside a 60 cm cube and operate without a ratchet. My main design
+                    challenge was matching the torque available at the turbine shaft to the
+                    torque required to start the lift. Increasing the mechanical advantage
+                    made it easier to lift the plate, but also increased the length of cord
+                    the drum had to wind.
+                </p>
+            </div>
+            <div class="contribution-card">
+                <h2>Primary Contributions</h2>
+                <ul>
+                    <li>Led the design, fabrication, and testing of the hoist on a four-person team</li>
+                    <li>Developed a MATLAB model of the supply line and nozzle to determine the optimum jet diameter</li>
+                    <li>Sized the runner, buckets, and winding drum to match the available torque to the load</li>
+                    <li>Printed and tested three nozzle profiles and compared PLA and resin components</li>
+                    <li>Refined the pulley arrangement through successive lift tests</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="project-section">
+            <h2 class="section-title">Hydraulic Modelling and Nozzle Design</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        My first hydraulic model divided the flow from an unrestricted hose between
+                        four nozzles. Their combined exit area exceeded the cross-sectional area
+                        of the hose, resulting in a predicted jet velocity lower than the supply
+                        velocity.
+                    </p>
+                    <p>
+                        I revised the MATLAB model to account for the effect of nozzle diameter on
+                        both flow rate and hose friction. With 5.5 m of available head, I evaluated
+                        exit diameters from 3 to 18 mm. The model predicted a peak jet power of
+                        12.2 W at a diameter of 7.87 mm and a flow rate of 0.387 L/s.
+                    </p>
+                    <p>
+                        A single nozzle simplified alignment with the buckets. I compared three
+                        printed profiles by measuring how far each jet travelled. The half-cosine
+                        profile produced the longest jet and was selected for the final assembly.
+                    </p>
+                </div>
+                <figure>
+                    <img src="nozzle-profiles.png" class="image-card" width="590" height="229" loading="lazy"
+                        alt="Conical, quintic and half-cosine nozzle profiles in cross-section">
+                    <figcaption class="caption">
+                        The half-cosine profile meets the hose and nozzle exit with zero wall slope at both ends.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Runner Sizing and Power Transmission</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        I mounted the wheel vertically to position the nozzle near the bottom of
+                        the frame. The horizontal shaft allowed the drum to wind the cord directly
+                        without an additional pulley to change its direction.
+                    </p>
+                    <p>
+                        Increasing the pitch diameter from 118 mm to 235 mm nearly doubled the
+                        predicted shaft torque at the optimum bucket speed. Even with the larger
+                        wheel, the predicted torque was only 0.354 N·m. Lifting the plate directly
+                        with a 30 mm drum required 0.668 N·m.
+                    </p>
+                    <p>
+                        I selected a pulley system so I could adjust the mechanical advantage by
+                        rerouting the cord. A printed gear train would have required new gears and
+                        changes to the shaft spacing each time the ratio changed.
+                    </p>
+                </div>
+                <figure>
+                    <img src="transmission-options.png" class="image-card" width="546" height="267" loading="lazy"
+                        alt="Initial two-to-one pulley arrangement beside the proposed gear train">
+                    <figcaption class="caption">
+                        The initial 2:1 pulley layout and the geared alternative. Only the pulley system was built.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Component Drawings</h2>
+            <p>
+                I initially printed the nozzle and buckets in PLA. Reprinting them in resin
+                produced smoother bucket faces and a smoother internal nozzle profile, improving
+                performance in testing. Select a drawing to inspect its dimensions.
+            </p>
+            <div class="image-gallery">
+                <figure>
+                    <a class="drawing-link" href="nozzle-drawing.png">
+                        <img src="nozzle-drawing.png" class="image-card" width="987" height="697" loading="lazy"
+                            alt="Open the nozzle drawing with a section through the half-cosine contraction">
+                    </a>
+                    <figcaption class="caption">Nozzle with a 7.87 mm outlet</figcaption>
+                </figure>
+                <figure>
+                    <a class="drawing-link" href="bucket-drawing.png">
+                        <img src="bucket-drawing.png" class="image-card" width="987" height="697" loading="lazy"
+                            alt="Open the dimensioned drawing of the split Pelton bucket and its mounting holes">
+                    </a>
+                    <figcaption class="caption">Split bucket designed for 170° jet deflection</figcaption>
+                </figure>
+                <figure>
+                    <a class="drawing-link" href="runner-drawing.png">
+                        <img src="runner-drawing.png" class="image-card" width="987" height="697" loading="lazy"
+                            alt="Open the front and side views of the runner, shaft and winding drum">
+                    </a>
+                    <figcaption class="caption">235 mm runner and 30 mm winding drum</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Results</h2>
+            <div class="two-column">
+                <div class="callout-box">
+                    <strong>Final lift test</strong>
+                    The initial 2:1 pulley arrangement could not lift the plate. I increased
+                    the mechanical advantage to 3:1 and then 4:1. With the final arrangement,
+                    the hoist lifted 4.54 kg through 30 cm in 2.2 seconds.
+                </div>
+                <div class="callout-box">
+                    <strong>Predicted and measured lift times</strong>
+                    The measured lift time was twice the ideal prediction of 1.1 seconds.
+                    One visible source of loss was a warped runner. The jet missed the centre
+                    of the buckets during part of each revolution.
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">What I Learned</h2>
+            <p>
+                The first lift test changed how I evaluate torque margins. The 2:1 arrangement
+                required 0.334 N·m at the shaft, just 0.020 N·m below the predicted torque at
+                the target speed. That margin proved insufficient once the full system was assembled.
+            </p>
+            <p>
+                I also learned how much time a simple adjustment can save during testing.
+                Changing the pulley ratio took only a change in cord routing. In a second
+                iteration, I would split the runner into two printed parts to investigate
+                warping and make it easier to test different drum diameters.
+            </p>
+        </section>
+    </main>
+
+    <footer id="contact"></footer>
+</body>
+</html>

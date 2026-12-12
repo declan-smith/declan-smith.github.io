@@ -5,107 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fuel Harvester Transporter - Declan Smith</title>
     <link rel="icon" href="../../favicon.ico">
+    <script src="../../js/site.js"></script>
     <link rel="stylesheet" href="../../css/site.css">
     <link rel="stylesheet" href="../../css/projects.css">
-    <script src="../../js/site.js" defer></script>
 </head>
-<body class="detail">
+<body>
     <header></header>
 
     <main class="container">
         <section class="project-hero">
-            <div class="hero-layout">
-                <div>
-                    <h1 class="project-title">Fuel Harvester Transporter</h1>
-                    <p class="project-subtitle">
-                        Compact competition robot designed to collect canisters and fuel deposits,
-                        automate storage, and unload filled canisters at home base with minimal pilot input.
-                    </p>
+            <div class="project-intro">
+                <h1 class="project-title">Fuel Harvester Transporter</h1>
+                <p class="project-subtitle">
+                    Compact competition robot designed to collect canisters and fuel deposits,
+                    automate storage, and unload filled canisters at home base with minimal pilot input.
+                </p>
 
-                    <div class="project-meta">
-                        <span><strong>Date:</strong> September 2025 </span>
-                        <span><strong>Role:</strong> Lead contributor / primary system designer</span>
-                        <span><strong>Duration:</strong> 4-month project</span>
-                        <span><strong>Type:</strong> Competitive mechatronics system</span>
-                    </div>
-
-                    <div class="project-tags">
-                        <span class="tag">Fusion 360</span>
-                        <span class="tag">Embedded C</span>
-                        <span class="tag">dsPIC33CK</span>
-                        <span class="tag">nRF52833</span>
-                        <span class="tag">UART</span>
-                        <span class="tag">PID Control</span>
-                        <span class="tag">QEI</span>
-                        <span class="tag">Custom Mecanum Wheels</span>
-                        <span class="tag">3D Printing</span>
-                    </div>
-
-                    <div class="summary-card">
-                        <h3>Why this project matters</h3>
-                        <p>
-                            This project brought together compact mechanical packaging, custom wheel design,
-                            embedded control, and subsystem automation in a single competitive robot. Comprised of
-                            technical work, including system design, integration, implementation, and refinement
-                            . The final transporter combined a six-slot
-                            magnetic revolver, vertical conveyor, custom narrow mecanum wheels, and an unloading
-                            arm into one space-constrained platform designed to reduce pilot workload and improve
-                            scoring speed.
-                        </p>
-                    </div>
-
-                    <div class="contribution-card">
-                        <h3>Primary Contributions</h3>
-                        <ul>
-                            <li>Led the overall system design, packaging, and subsystem integration of the transporter
-                            </li>
-                            <li>Drove the design and iteration of the major mechanical systems, including the revolver,
-                                unloading system, and wheel packaging</li>
-                            <li>Developed the encoder-based closed-loop control approach for the revolver and unloading
-                                arm</li>
-                            <li>Implemented and refined embedded communication and subsystem coordination logic</li>
-                            <li>Carried the majority of debugging, testing, redesign, and final competition-readiness
-                                work</li>
-                        </ul>
-                    </div>
+                <div class="project-meta">
+                    <span><strong>Date:</strong> September 2025 </span>
+                    <span><strong>Role:</strong> Lead contributor / primary system designer</span>
+                    <span><strong>Duration:</strong> 4-month project</span>
+                    <span><strong>Type:</strong> Competitive mechatronics system</span>
                 </div>
 
-                <div class="hero-media-column">
-                    <div>
-                        <img src="transporter.png" alt="Finished transporter" class="hero-image">
-                        <p class="caption">Finished transporter</p>
-                    </div>
-
-                    <div class="hero-side-gallery">
-                        <div>
-                            <img src="revolver-assembly.png" alt="CAD render - full assembly"
-                                class="image-card">
-                            <p class="caption">Revolver assembly CAD</p>
-                        </div>
-                        <div>
-                            <img src="revolver-assembly-cut-away.png" alt="Revolver/wheel/conveyor close-up"
-                                class="image-card">
-                            <p class="caption">Revolver close-up showing planetary gearbox reduction mechanism</p>
-                        </div>
-                    </div>
+                <div class="project-tags">
+                    <span class="tag">Fusion 360</span>
+                    <span class="tag">Embedded C</span>
+                    <span class="tag">dsPIC33CK</span>
+                    <span class="tag">nRF52833</span>
+                    <span class="tag">UART</span>
+                    <span class="tag">PID Control</span>
+                    <span class="tag">QEI</span>
+                    <span class="tag">Custom Mecanum Wheels</span>
+                    <span class="tag">3D Printing</span>
                 </div>
             </div>
-
+            <figure>
+                <img src="transporter.png" alt="Finished transporter" class="hero-image"
+                    width="1845" height="1845" fetchpriority="high">
+                <figcaption class="caption">Finished transporter</figcaption>
+            </figure>
         </section>
 
-        <section class="section">
-            <h2>What I Learned</h2>
-            <p>
-                This project reinforced that subsystem performance is not enough on its own. Packaging, tolerances,
-                sequencing, controls, wiring, and operator interaction all decide whether the full machine works.
-                It was also a strong lesson in when to simplify: reliable systems beat fragile clever ones, and
-                good engineering often comes from making constrained hardware do more than it was originally meant to
-                do.
-            </p>
-        </section>
+        <dl class="metrics" aria-label="Transporter performance">
+            <div>
+                <dt>Value of canisters and balls deposited</dt>
+                <dd>120 points</dd>
+            </div>
+            <div>
+                <dt>The competition’s performance</dt>
+                <dd>≈7×</dd>
+            </div>
+            <div>
+                <dt>Canister storage capacity</dt>
+                <dd>6 canisters</dd>
+            </div>
+        </dl>
 
-        <section class="section">
-            <h2>System Layout</h2>
+        <div class="two-column">
+            <div class="summary-card">
+                <h2>Why this project matters</h2>
+                <p>
+                    This project brought together compact mechanical packaging, custom wheel design,
+                    embedded control, and subsystem automation in a single competitive robot. Comprised of
+                    technical work, including system design, integration, implementation, and refinement.
+                    The final transporter combined a six-slot
+                    magnetic revolver, vertical conveyor, custom narrow mecanum wheels, and an unloading
+                    arm into one space-constrained platform designed to reduce pilot workload and improve
+                    scoring speed.
+                </p>
+            </div>
+
+            <div class="contribution-card">
+                <h2>Primary Contributions</h2>
+                <ul>
+                    <li>Led the overall system design, packaging, and subsystem integration of the transporter
+                    </li>
+                    <li>Drove the design and iteration of the major mechanical systems, including the revolver,
+                        unloading system, and wheel packaging</li>
+                    <li>Developed the encoder-based closed-loop control approach for the revolver and unloading
+                        arm</li>
+                    <li>Implemented and refined embedded communication and subsystem coordination logic</li>
+                    <li>Carried the majority of debugging, testing, redesign, and final competition-readiness
+                        work</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="project-section">
+            <h2 class="section-title">System Layout</h2>
             <div class="two-column">
                 <div>
                     <p>
@@ -123,33 +111,49 @@
                         the tight packaging of the chassis.
                     </p>
                 </div>
-                <div>
-                    <img src="canister-removal-arm-assembly.png" alt="Full assembly CAD screenshot" class="image-card">
-                    <p class="caption">Canister removal arm assembly</p>
-                </div>
+                <figure>
+                    <img src="canister-removal-arm-assembly.png" alt="Full assembly CAD screenshot" class="image-card"
+                        width="1459" height="987" loading="lazy">
+                    <figcaption class="caption">Canister removal arm assembly</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="section">
-            <h2>Key Mechanisms</h2>
+        <section class="project-section">
+            <h2 class="section-title">Key Mechanisms</h2>
             <div class="process-grid">
-                <div>
-                    <img src="transporter-revolver.png" alt="Six-slot magnetic revolver" class="image-card">
-                    <p class="caption">Six-slot magnetic revolver for rapid canister pickup and indexing</p>
-                </div>
-                <div>
-                    <img src="transporter-conveyor.png" alt="Vertical conveyor" class="image-card">
-                    <p class="caption">Vertical conveyor for controlled one-at-a-time fuel deposit collection</p>
-                </div>
-                <div>
-                    <img src="transporter-arm.png" alt="Unloading arm" class="image-card">
-                    <p class="caption">Rack-and-pinion unloading arm with encoder-based extension control</p>
-                </div>
+                <figure>
+                    <img src="transporter-revolver.png" alt="Six-slot magnetic revolver" class="image-card"
+                        width="2754" height="2754" loading="lazy">
+                    <figcaption class="caption">Six-slot magnetic revolver for rapid canister pickup and indexing</figcaption>
+                </figure>
+                <figure>
+                    <img src="transporter-conveyor.png" alt="Vertical conveyor" class="image-card"
+                        width="923" height="923" loading="lazy">
+                    <figcaption class="caption">Vertical conveyor for controlled one-at-a-time fuel deposit collection</figcaption>
+                </figure>
+                <figure>
+                    <img src="transporter-arm.png" alt="Unloading arm" class="image-card"
+                        width="2265" height="2265" loading="lazy">
+                    <figcaption class="caption">Rack-and-pinion unloading arm with encoder-based extension control</figcaption>
+                </figure>
+            </div>
+            <div class="image-gallery">
+                <figure>
+                    <img src="revolver-assembly.png" alt="CAD render of the complete revolver" class="image-card"
+                        width="1026" height="1026" loading="lazy">
+                    <figcaption class="caption">Revolver assembly CAD</figcaption>
+                </figure>
+                <figure>
+                    <img src="revolver-assembly-cut-away.png" alt="Cutaway of the revolver gearbox" class="image-card"
+                        width="1080" height="1080" loading="lazy">
+                    <figcaption class="caption">Revolver close-up showing planetary gearbox reduction mechanism</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="section">
-            <h2>Engineering Decisions</h2>
+        <section class="project-section">
+            <h2 class="section-title">Engineering Decisions</h2>
             <div class="two-column">
                 <div>
                     <p>
@@ -173,8 +177,8 @@
             </div>
         </section>
 
-        <section class="section">
-            <h2>Controls and Embedded Work</h2>
+        <section class="project-section">
+            <h2 class="section-title">Controls and Embedded Work</h2>
             <div class="two-column">
                 <div>
                     <p>
@@ -198,15 +202,16 @@
                         pass user, motor, and servo commands between controllers.
                     </p>
                 </div>
-                <div>
-                    <img src="transporter-wiring.png" alt="Wiring and electronics" class="image-card">
-                    <p class="caption">Wiring and electronics</p>
-                </div>
+                <figure>
+                    <img src="transporter-wiring.png" alt="Wiring and electronics" class="image-card"
+                        width="2067" height="1933" loading="lazy">
+                    <figcaption class="caption">Wiring and electronics</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="section">
-            <h2>Iteration and Debugging</h2>
+        <section class="project-section">
+            <h2 class="section-title">Iteration and Debugging</h2>
             <div class="two-column">
                 <div>
                     <p>
@@ -227,31 +232,39 @@
                         but it made the final design more capable without expanding the hardware footprint.
                     </p>
                 </div>
-                <div>
-                    <img src="transporter-rear.png" alt="Early prototype / redesign" class="image-card">
-                    <p class="caption">Revolver tolerance required a chassis redesign to allow it to spin freely</p>
-                </div>
+                <figure>
+                    <img src="transporter-rear.png" alt="Early prototype / redesign" class="image-card"
+                        width="1024" height="1024" loading="lazy">
+                    <figcaption class="caption">Revolver tolerance required a chassis redesign to allow it to spin freely</figcaption>
+                </figure>
             </div>
         </section>
-
-        <section class="section">
-            <h2>Results</h2>
+        <section class="project-section">
+            <h2 class="section-title">Results</h2>
             <div class="two-column">
-                <div>
-                    <div class="callout-box">
-                        <strong>Competition outcome</strong>
-                        The final machine was capable of depositing 120 points worth of canisters and balls
-                        with time to spare. This result was roughly 7 times better than the competition.
-                    </div>
-                    <div class="callout-box">
-                        <strong>Most effective subsystems</strong>
-                        The conveyor proved to be the most reliable major mechanism, while the magnetic revolver
-                        gave the transporter a major speed advantage in canister collection.
-                    </div>
+                <div class="callout-box">
+                    <strong>Competition outcome</strong>
+                    The final machine was capable of depositing 120 points worth of canisters and balls
+                    with time to spare. This result was roughly 7 times better than the competition.
+                </div>
+                <div class="callout-box">
+                    <strong>Most effective subsystems</strong>
+                    The conveyor proved to be the most reliable major mechanism, while the magnetic revolver
+                    gave the transporter a major speed advantage in canister collection.
                 </div>
             </div>
         </section>
 
+        <section class="project-section">
+            <h2 class="section-title">What I Learned</h2>
+            <p>
+                This project reinforced that subsystem performance is not enough on its own. Packaging, tolerances,
+                sequencing, controls, wiring, and operator interaction all decide whether the full machine works.
+                It was also a strong lesson in when to simplify: reliable systems beat fragile clever ones, and
+                good engineering often comes from making constrained hardware do more than it was originally meant to
+                do.
+            </p>
+        </section>
     </main>
 
     <footer id="contact"></footer>

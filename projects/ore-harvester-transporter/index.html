@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ore Harvester Transporter - Declan Smith</title>
+    <link rel="icon" href="../../favicon.ico">
+    <script src="../../js/site.js"></script>
+    <link rel="stylesheet" href="../../css/site.css">
+    <link rel="stylesheet" href="../../css/projects.css">
+</head>
+<body>
+    <header></header>
+
+    <main class="container">
+        <section class="project-hero">
+            <div class="project-intro">
+                <h1 class="project-title">Ore Harvester Transporter</h1>
+                <p class="project-subtitle">
+                    Competition robot designed to collect ore, automatically sort it by colour,
+                    and selectively unload each bin at the processing plant.
+                </p>
+                <div class="project-meta">
+                    <span><strong>Date:</strong> January 2025</span>
+                    <span><strong>Role:</strong> Lead contributor</span>
+                    <span><strong>Duration:</strong> 4-month project</span>
+                    <span><strong>Type:</strong> Competitive mechatronics system</span>
+                </div>
+                <div class="project-tags">
+                    <span class="tag">Fusion 360</span>
+                    <span class="tag">3D Printing</span>
+                    <span class="tag">Colour Sensing</span>
+                    <span class="tag">Servo Control</span>
+                    <span class="tag">Mecanum Drive</span>
+                </div>
+            </div>
+            <figure>
+                <a class="drawing-link" href="ore-harvester.png">
+                    <img class="hero-image" src="ore-harvester.png" width="903" height="966" fetchpriority="high"
+                        alt="Ore harvester CAD assembly with a front collection drum, vertical screw lift and three elevated bins">
+                    <span>View full-size assembly</span>
+                </a>
+            </figure>
+        </section>
+
+        <dl class="metrics" aria-label="Harvester design specifications">
+            <div>
+                <dt>Collector gear reduction</dt>
+                <dd>2:1</dd>
+            </div>
+            <div>
+                <dt>Individually operated bins</dt>
+                <dd>3</dd>
+            </div>
+            <div>
+                <dt>Custom Mecanum wheels</dt>
+                <dd>4</dd>
+            </div>
+        </dl>
+
+        <div class="two-column">
+            <div class="summary-card">
+                <h2>Why this project matters</h2>
+                <p>
+                    In The Harvest competition, mixing ore colours could cost half the points
+                    for a deposit. My main design challenge was to keep the transporter
+                    collecting ore while giving the sensor time to identify each ball.
+                    I integrated the collection drum, screw lift, and servo-operated sorter
+                    so the operator could concentrate on driving and positioning the machine.
+                </p>
+            </div>
+            <div class="contribution-card">
+                <h2>Primary Contributions</h2>
+                <ul>
+                    <li>Led the mechanical design and integration of the transporter on a two-person team</li>
+                    <li>Designed and refined the collection drum, screw lift, and three-bin unloading mechanism</li>
+                    <li>Integrated the colour sensor and coordinated the lift and sorting servos</li>
+                    <li>Designed and assembled custom Mecanum wheels and developed the motor control software</li>
+                    <li>Tested sorting accuracy and drive response under different operating conditions</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="project-section">
+            <h2 class="section-title">Key Mechanisms</h2>
+            <p>
+                The collection drum could pick up several pieces of ore in a single pass, but
+                the colour sensor needed to read each ball individually. An Archimedes screw
+                connected the two mechanisms and controlled the feed rate into the sorter.
+            </p>
+            <div class="process-grid">
+                <figure>
+                    <a class="drawing-link" href="collection-drum.png">
+                        <img class="image-card" src="collection-drum.png" width="483" height="510" loading="lazy"
+                            alt="Side view of the geared collection drum behind a front wheel">
+                    </a>
+                    <figcaption class="caption">
+                        Curved blades sweep the balls towards the centre of a ramp that feeds the screw lift.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a class="drawing-link" href="colour-sorter.png">
+                        <img class="image-card" src="colour-sorter.png" width="612" height="520" loading="lazy"
+                            alt="Colour sensor and belt-driven swivelling chute at the top of the screw lift">
+                    </a>
+                    <figcaption class="caption">
+                        One servo holds the ball under the sensor while a second points the chute at the selected bin.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a class="drawing-link" href="deposition-bins.png">
+                        <img class="image-card" src="deposition-bins.png" width="630" height="557" loading="lazy"
+                            alt="Three side-by-side bins with separate servo linkages on the front doors">
+                    </a>
+                    <figcaption class="caption">
+                        Each bin has a flexible TPU hinge and a servo-driven four-bar linkage for unloading one colour at a time.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Collection and Sorter Integration</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        The screw lift required fewer parts than a vertical conveyor and reduced
+                        the weight of the assembly. As the screw rotated, it pushed the ore up
+                        two stainless-steel guide rods and into the sorting mechanism.
+                    </p>
+                    <p>
+                        Initial testing exposed two points where the ore could get stuck or escape.
+                        I steepened the ramp to keep the balls rolling into the lift and increased
+                        the diameter of the guide rods to narrow the gap between them. I also
+                        thickened the screw to improve its rigidity and keep the balls on its flights.
+                    </p>
+                    <p>
+                        I programmed the screw to pause during each sorting cycle so the
+                        next ball could not enter the sensing area until the chute returned to centre.
+                    </p>
+                </div>
+                <figure>
+                    <a class="drawing-link" href="chassis-overhead.png">
+                        <img class="image-card" src="chassis-overhead.png" width="1086" height="611" loading="lazy"
+                            alt="Top view of the screw lift, sensor and pivoting chute between the four wheels">
+                    </a>
+                    <figcaption class="caption">
+                        The chute pivots from a single feed point to reach all three bins.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Mecanum Drive and Control</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        A Mecanum drive allowed the operator to line up with ore by moving sideways
+                        while keeping the collection drum facing forward. Custom printed wheels
+                        provided additional ground clearance and more flexibility in the placement
+                        of the collector.
+                    </p>
+                    <p>
+                        Early control software mapped joystick input to eight directions. In driving
+                        tests, the delay between joystick movement and wheel response made fine
+                        corrections difficult.
+                    </p>
+                    <p>
+                        I replaced the eight fixed directions with a calculation that converted
+                        the joystick inputs into a travel angle and magnitude. I then used those
+                        values to calculate the speed of each wheel, allowing continuous changes
+                        in direction and speed.
+                    </p>
+                </div>
+                <figure>
+                    <a class="drawing-link" href="mecanum-wheel.png">
+                        <img class="image-card" src="mecanum-wheel.png" width="730" height="622" loading="lazy"
+                            alt="Custom Mecanum wheel with angled rollers mounted directly on a DC motor">
+                    </a>
+                    <figcaption class="caption">
+                        Custom 3D-printed Mecanum wheel with individually assembled rollers
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">Results</h2>
+            <div class="two-column">
+                <div class="callout-box">
+                    <strong>Sorting accuracy</strong>
+                    I added a white LED and calibrated the sensor against red and blue samples.
+                    The sorter correctly routed every ball in the recorded trials, including
+                    mixed-colour samples.
+                </div>
+                <div class="callout-box">
+                    <strong>Drive response</strong>
+                    The harvester passed its omnidirectional drive test. It followed the
+                    joystick direction and varied its speed with joystick displacement.
+                    The revised wheel speed calculations reduced steering delay.
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <h2 class="section-title">What I Learned</h2>
+            <p>
+                The colour sorter taught me to check the physical conditions around a sensor
+                before changing the control logic. Readings for the same colour varied enough
+                to make calibration unreliable. A single white LED above the holding position
+                made the readings repeatable.
+            </p>
+            <p>
+                I also learned to look at what happens between mechanisms during a cycle.
+                The screw could deliver a second ball while the chute was still moving.
+                A short pause in the lift sequence solved that problem without adding another gate.
+            </p>
+        </section>
+    </main>
+
+    <footer id="contact"></footer>
+</body>
+</html>
