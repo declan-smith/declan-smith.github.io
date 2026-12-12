@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Harvester Transporter - Declan Smith</title>
+    <link rel="icon" href="../../favicon.ico">
+    <link rel="stylesheet" href="../../css/site.css">
+    <link rel="stylesheet" href="../../css/projects.css">
+    <script src="../../js/site.js" defer></script>
+</head>
+<body class="detail">
+    <header></header>
+
+    <main class="container">
+        <section class="project-hero">
+            <div class="hero-layout">
+                <div>
+                    <h1 class="project-title">Fuel Harvester Transporter</h1>
+                    <p class="project-subtitle">
+                        Compact competition robot designed to collect canisters and fuel deposits,
+                        automate storage, and unload filled canisters at home base with minimal pilot input.
+                    </p>
+
+                    <div class="project-meta">
+                        <span><strong>Date:</strong> September 2025 </span>
+                        <span><strong>Role:</strong> Lead contributor / primary system designer</span>
+                        <span><strong>Duration:</strong> 4-month project</span>
+                        <span><strong>Type:</strong> Competitive mechatronics system</span>
+                    </div>
+
+                    <div class="project-tags">
+                        <span class="tag">Fusion 360</span>
+                        <span class="tag">Embedded C</span>
+                        <span class="tag">dsPIC33CK</span>
+                        <span class="tag">nRF52833</span>
+                        <span class="tag">UART</span>
+                        <span class="tag">PID Control</span>
+                        <span class="tag">QEI</span>
+                        <span class="tag">Custom Mecanum Wheels</span>
+                        <span class="tag">3D Printing</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Why this project matters</h3>
+                        <p>
+                            This project brought together compact mechanical packaging, custom wheel design,
+                            embedded control, and subsystem automation in a single competitive robot. Comprised of
+                            technical work, including system design, integration, implementation, and refinement
+                            . The final transporter combined a six-slot
+                            magnetic revolver, vertical conveyor, custom narrow mecanum wheels, and an unloading
+                            arm into one space-constrained platform designed to reduce pilot workload and improve
+                            scoring speed.
+                        </p>
+                    </div>
+
+                    <div class="contribution-card">
+                        <h3>Primary Contributions</h3>
+                        <ul>
+                            <li>Led the overall system design, packaging, and subsystem integration of the transporter
+                            </li>
+                            <li>Drove the design and iteration of the major mechanical systems, including the revolver,
+                                unloading system, and wheel packaging</li>
+                            <li>Developed the encoder-based closed-loop control approach for the revolver and unloading
+                                arm</li>
+                            <li>Implemented and refined embedded communication and subsystem coordination logic</li>
+                            <li>Carried the majority of debugging, testing, redesign, and final competition-readiness
+                                work</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="hero-media-column">
+                    <div>
+                        <img src="transporter.png" alt="Finished transporter" class="hero-image">
+                        <p class="caption">Finished transporter</p>
+                    </div>
+
+                    <div class="hero-side-gallery">
+                        <div>
+                            <img src="revolver-assembly.png" alt="CAD render - full assembly"
+                                class="image-card">
+                            <p class="caption">Revolver assembly CAD</p>
+                        </div>
+                        <div>
+                            <img src="revolver-assembly-cut-away.png" alt="Revolver/wheel/conveyor close-up"
+                                class="image-card">
+                            <p class="caption">Revolver close-up showing planetary gearbox reduction mechanism</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2>What I Learned</h2>
+            <p>
+                This project reinforced that subsystem performance is not enough on its own. Packaging, tolerances,
+                sequencing, controls, wiring, and operator interaction all decide whether the full machine works.
+                It was also a strong lesson in when to simplify: reliable systems beat fragile clever ones, and
+                good engineering often comes from making constrained hardware do more than it was originally meant to
+                do.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>System Layout</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        The transporter was developed around a vertical conveyor for fuel deposit collection,
+                        a six-slot magnetic revolver for canister storage, a lifting mechanism to raise the
+                        revolver, and a linear removal arm to unload filled canisters at home base. The
+                        design aimed to minimize the precision required from the operator by letting the mechanisms
+                        capture,
+                        guide, and index game pieces automatically.
+                    </p>
+                    <p>
+                        Mobility came from a set of custom narrow mecanum wheels designed specifically to fit
+                        within the transporter’s dimensional constraints without compromising the surrounding
+                        subsystems. That custom wheel design preserved full planar motion while still fitting
+                        the tight packaging of the chassis.
+                    </p>
+                </div>
+                <div>
+                    <img src="canister-removal-arm-assembly.png" alt="Full assembly CAD screenshot" class="image-card">
+                    <p class="caption">Canister removal arm assembly</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Key Mechanisms</h2>
+            <div class="process-grid">
+                <div>
+                    <img src="transporter-revolver.png" alt="Six-slot magnetic revolver" class="image-card">
+                    <p class="caption">Six-slot magnetic revolver for rapid canister pickup and indexing</p>
+                </div>
+                <div>
+                    <img src="transporter-conveyor.png" alt="Vertical conveyor" class="image-card">
+                    <p class="caption">Vertical conveyor for controlled one-at-a-time fuel deposit collection</p>
+                </div>
+                <div>
+                    <img src="transporter-arm.png" alt="Unloading arm" class="image-card">
+                    <p class="caption">Rack-and-pinion unloading arm with encoder-based extension control</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Engineering Decisions</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        A rotary canister system was selected over robotic arm and linear alternatives because
+                        it offered better reliability, simpler control, and compact six-canister storage within
+                        the packaging limits. Magnets in the revolver bays allowed canisters to be collected
+                        simply by driving into position.
+                    </p>
+                    <p>
+                        For fuel deposits, the conveyor approach beat other concepts because it was space-efficient,
+                        mechanically simpler, and easier to control reliably than a robotic arm or drum-style collector.
+                    </p>
+                </div>
+                <div>
+                    <div class="callout-box">
+                        <strong>Main design philosophy</strong>
+                        The project consistently favored compact, reliable mechanisms leveraging more ambitious ideas
+                        that implemented sensing, embedded control and, consumed less space.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Controls and Embedded Work</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        The embedded control approach covered subsystem coordination, input handling,
+                        communication, and position-based actuation. Both the
+                        revolver and the unloading arm used PID-based closed-loop position control,
+                        allowing repeatable indexing, extension, and mechanism sequencing under tight
+                        packaging and hardware constraints.
+                    </p>
+                    <p>
+                        One unusual control challenge was implementing closed-loop control for two separate
+                        motors using a single quadrature encoder interface resource. That forced careful
+                        sharing of encoder feedback and control infrastructure between the revolver and arm
+                        subsystems as dedicating separate hardware was not available for each axis.
+                    </p>
+                    <p>
+                        The drive system also required nontrivial software. Joystick inputs were converted
+                        into planar mecanum motion using coordinate conversion and wheel-level power calculations,
+                        allowing translation and rotation control of the transporter. UART communication was also
+                        revised multiple times to reduce startup delay, improve message handling, and reliably
+                        pass user, motor, and servo commands between controllers.
+                    </p>
+                </div>
+                <div>
+                    <img src="transporter-wiring.png" alt="Wiring and electronics" class="image-card">
+                    <p class="caption">Wiring and electronics</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Iteration and Debugging</h2>
+            <div class="two-column">
+                <div>
+                    <p>
+                        A large portion of the project effort went into iterative debugging and integration.
+                        Wheel-to-motor interference forced a chassis
+                        redesign. Revolver tolerances had to be corrected. Conveyor geometry was split into
+                        smaller parts to speed up prototyping. Wiring had to be reworked to prevent wheel snagging
+                        and improve reliability.
+                    </p>
+                    <p>
+                        The colour sensor concept also looked good on paper but failed in practice. It could not
+                        reliably distinguish the two ball colours, so the strategy was changed to sequential filling
+                        with manual operator sorting. That was the right move because it was faster and more dependable.
+                    </p>
+                    <p>
+                        The control system had to be refined alongside the mechanics. Sharing one QEI resource
+                        across two PID-controlled motors added complexity to sequencing, feedback handling, and testing,
+                        but it made the final design more capable without expanding the hardware footprint.
+                    </p>
+                </div>
+                <div>
+                    <img src="transporter-rear.png" alt="Early prototype / redesign" class="image-card">
+                    <p class="caption">Revolver tolerance required a chassis redesign to allow it to spin freely</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Results</h2>
+            <div class="two-column">
+                <div>
+                    <div class="callout-box">
+                        <strong>Competition outcome</strong>
+                        The final machine was capable of depositing 120 points worth of canisters and balls
+                        with time to spare. This result was roughly 7 times better than the competition.
+                    </div>
+                    <div class="callout-box">
+                        <strong>Most effective subsystems</strong>
+                        The conveyor proved to be the most reliable major mechanism, while the magnetic revolver
+                        gave the transporter a major speed advantage in canister collection.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact"></footer>
+</body>
+</html>
