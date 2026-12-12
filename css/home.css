@@ -22,7 +22,6 @@ main {
 .registration {
     /* Mirror the short outer arms at each corner. */
     --outer-arm: 11px;
-    --vertical-step: var(--grid-spacing);
     /* Dots sit halfway through each tile. Snap the stroke centers to them. */
     --half-tile: calc(var(--grid-spacing) / 2);
     --near-dot: calc(var(--half-tile) + round(nearest,
@@ -31,7 +30,7 @@ main {
         100% - var(--registration-mark-inset) - var(--half-tile), var(--grid-spacing)));
     --crossing: calc(var(--outer-arm) + var(--registration-mark-thickness) / 2);
     position: absolute;
-    top: calc(var(--near-dot) + var(--vertical-step) - var(--crossing));
+    top: calc(var(--near-dot) - var(--crossing));
     left: calc(var(--near-dot) + var(--grid-spacing) - var(--crossing));
     width: var(--registration-mark-size);
     height: var(--registration-mark-size);
@@ -45,7 +44,7 @@ main {
 }
 
 .registration.bottom {
-    top: calc(var(--far-dot) - var(--vertical-step) - var(--registration-mark-size) + var(--crossing));
+    top: calc(var(--far-dot) - var(--registration-mark-size) + var(--crossing));
     --flip-y: -1;
 }
 
@@ -65,13 +64,6 @@ main {
 .registration::after {
     left: var(--outer-arm);
     width: var(--registration-mark-thickness);
-}
-
-/* Keep the original rows when the side gutters cannot fit the marks. */
-@media (max-width: 79rem) {
-    .registration {
-        --vertical-step: 0px;
-    }
 }
 
 @media (max-width: 82rem) {
