@@ -72,8 +72,34 @@ function projectCard(project) {
         </a>`;
 }
 
-document.querySelector(".projects-grid").innerHTML = projects
+function renderProjectNavigation(published) {
+    const path = location.pathname.replace(/\/$/, "/index.html");
+    const current = published.findIndex(project => new URL(project.url, portfolioUrl).pathname === path);
+    const count = published.length;
+    if (current < 0 || count < 2) return;
+
+    const previous = published[(current + count - 1) % count];
+    const next = published[(current + 1) % count];
+    document.querySelector("main").insertAdjacentHTML("beforeend", `
+        <nav class="project-navigation" aria-label="Project navigation">
+            <a class="arrow-link" rel="prev" href="${new URL(previous.url, portfolioUrl)}">
+                ${navigationArrow}
+                <span>Previous Project<strong>${previous.title}</strong></span>
+            </a>
+            <a class="arrow-link" rel="next" href="${new URL(next.url, portfolioUrl)}">
+                <span>Next Project<strong>${next.title}</strong></span>
+                ${navigationArrow}
+            </a>
+        </nav>`);
+}
+
+const publishedProjects = projects
     .filter(project => project.visible)
-    .sort((a, b) => a.order - b.order)
-    .map(projectCard)
-    .join("");
+    .sort((a, b) => a.order - b.order);
+
+const projectGrid = document.querySelector(".projects-grid");
+if (projectGrid) {
+    projectGrid.innerHTML = publishedProjects.map(projectCard).join("");
+} else {
+    renderProjectNavigation(publishedProjects);
+}

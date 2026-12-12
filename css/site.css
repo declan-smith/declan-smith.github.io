@@ -283,12 +283,15 @@ header a:hover,
 }
 
 .back-link {
+    margin-top: 1.25rem;
+}
+
+.arrow-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.9375rem;
     font-weight: 500;
-    margin-top: 1.25rem;
     padding-block: 0.625rem;
 }
 
@@ -387,7 +390,7 @@ footer h2 {
 }
 
 .contact-links a:hover,
-.back-link:hover {
+.arrow-link:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }

@@ -2,6 +2,9 @@
 const portfolioUrl = new URL("../index.html", document.currentScript.src);
 const root = document.documentElement;
 const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+const navigationArrow = `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 12H4m7-7-7 7 7 7"/>
+</svg>`;
 
 function applyTheme(dark) {
     root.classList.toggle("dark-mode", dark);
@@ -78,8 +81,8 @@ function renderHeader() {
 
     if (!document.body.classList.contains("home")) {
         document.querySelector("main").insertAdjacentHTML("afterbegin", `
-            <a class="back-link" href="${portfolioUrl}">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <a class="back-link arrow-link" href="${portfolioUrl}">
+                ${navigationArrow}
                 Back to Portfolio
             </a>`);
     }

@@ -6,6 +6,47 @@ main {
     padding-bottom: var(--section-gap);
 }
 
+.project-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: var(--section-gap);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-navigation a {
+    justify-self: start;
+    align-items: baseline;
+}
+
+.project-navigation svg {
+    align-self: flex-start;
+    margin-top: 0.15rem;
+}
+
+.project-navigation [rel="next"] {
+    justify-self: end;
+    text-align: right;
+}
+
+.project-navigation [rel="next"] svg {
+    transform: scaleX(-1);
+}
+
+.project-navigation strong {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+    .project-navigation {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
 .project-hero,
 .project-header {
     margin-block: 1.5rem var(--section-gap);
