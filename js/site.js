@@ -21,7 +21,7 @@ try {
 
 function watchIntroName(heading) {
     const header = document.querySelector("header");
-    const brand = header.querySelector(".brand");
+    const brand = header.querySelector(".brand-text");
     const fadeThreshold = 0.99;
 
     function updateBrand() {
@@ -43,7 +43,9 @@ function renderHeader() {
     const home = document.body.classList.contains("home") ? "" : portfolioUrl.href;
     document.querySelector("header").innerHTML = `
         <div class="container header-inner">
-            <a class="brand" href="${home}#about">Declan Smith</a>
+            <a class="brand" href="${home}#about" aria-label="Declan Smith Engineering Portfolio">
+                <span class="brand-text">Declan Smith<span class="brand-title">Engineering Portfolio</span></span>
+            </a>
             <nav aria-label="Main">
                 <a href="${home}#about">About</a>
                 <a href="${home}#projects">Projects</a>

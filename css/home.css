@@ -1,8 +1,8 @@
-.brand {
-    transition: opacity 300ms ease-in-out, visibility 300ms, color 160ms;
+.brand-text {
+    transition: opacity 300ms ease-in-out, visibility 300ms;
 }
 
-.brand:not(.is-visible) {
+.brand-text:not(.is-visible) {
     opacity: 0;
     visibility: hidden;
 }
