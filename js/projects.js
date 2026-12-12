@@ -4,7 +4,7 @@ const projects = [
         title: "Fuel Harvester Transporter",
         description: "A competition robot that collects, sorts and stores canisters and fuel deposits using a Mecanum drive, encoder feedback (QEI) and PID control.",
         tags: ["Fusion 360", "Embedded C", "PID Control"],
-        image: "projects/fuel-harvester-transporter/transporter-preview.png",
+        image: "projects/fuel-harvester-transporter/images/transporter-preview.png",
         url: "projects/fuel-harvester-transporter/index.html",
         visible: true,
         order: 10
@@ -14,7 +14,7 @@ const projects = [
         title: "Ore Harvester Transporter",
         description: "A competition robot that collects and sorts ore by colour using a rotating drum, an Archimedes screw and a servo-operated chute.",
         tags: ["Fusion 360", "Colour Sensing", "3D Printing"],
-        image: "projects/ore-harvester-transporter/ore-harvester.png",
+        image: "projects/ore-harvester-transporter/images/ore-harvester.png",
         url: "projects/ore-harvester-transporter/index.html",
         visible: true,
         order: 20
@@ -24,7 +24,7 @@ const projects = [
         title: "Pelton Wheel Hoist",
         description: "A water-powered hoist that lifted 4.54 kg through 30 cm in 2.2 seconds using a single-jet Pelton wheel and a 4:1 pulley system.",
         tags: ["Fluid Mechanics", "MATLAB", "3D Printing"],
-        image: "projects/pelton-wheel-hoist/hoist-assembly.jpg",
+        image: "projects/pelton-wheel-hoist/images/hoist-assembly.jpg",
         url: "projects/pelton-wheel-hoist/index.html",
         visible: true,
         order: 30
@@ -42,7 +42,7 @@ const projects = [
         title: "Ratcheting Screwdriver",
         description: "Personal Project to develop a 3D printed bi-directional ratcheting screwdriver with integrated excess bit storage",
         tags: ["Fusion360", "PrusaSlicer"],
-        image: "projects/ratcheting-screwdriver/screwdriver-assembly.png",
+        image: "projects/ratcheting-screwdriver/images/screwdriver-assembly.png",
         url: "construction.html",
         visible: false,
         order: 50
