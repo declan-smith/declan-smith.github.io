@@ -36,7 +36,7 @@
     --notebook-grid: radial-gradient(circle, var(--grid-dot-color) var(--grid-dot-radius),
         transparent var(--grid-dot-radius)) 0 0 / var(--grid-spacing) var(--grid-spacing);
     --registration-mark-size: 36px;
-    --registration-mark-thickness: 1px;
+    --registration-mark-thickness: 1.5px;
     --registration-mark-inset: 40px;
 }
 
