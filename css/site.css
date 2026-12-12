@@ -8,6 +8,10 @@
 :root {
     color-scheme: light;
     --accent: #285F9E;
+    --intro: #FAFBFC;
+    --navigation: #FFFFFF;
+    --grid-dot-color: rgba(40, 95, 158, 0.20);
+    --registration-mark-color: rgba(40, 95, 158, 0.40);
     --page: #F4F5F7;
     --card: #FFFFFF;
     --image: #E6EAF0;
@@ -27,19 +31,30 @@
     --gap: clamp(1rem, 2vw, 1.625rem);
     --radius: 4px;
     --header-height: 4.5rem;
+    --grid-spacing: 24px;
+    --grid-dot-radius: 0.75px;
+    --notebook-grid: radial-gradient(circle, var(--grid-dot-color) var(--grid-dot-radius),
+        transparent var(--grid-dot-radius)) 0 0 / var(--grid-spacing) var(--grid-spacing);
+    --registration-mark-size: 36px;
+    --registration-mark-thickness: 1px;
+    --registration-mark-inset: 40px;
 }
 
 :root.dark-mode {
     color-scheme: dark;
     --accent: #6096D0;
-    --page: #181A1C;
-    --card: #24282C;
-    --image: #202428;
+    --intro: #101C26;
+    --navigation: var(--intro);
+    --grid-dot-color: rgba(96, 150, 208, 0.25);
+    --registration-mark-color: rgba(96, 150, 208, 0.45);
+    --page: #15222E;
+    --card: #1C2A36;
+    --image: #202E3A;
     --text: #F0F2F4;
     --secondary: #A4ADB7;
-    --border: #373E46;
+    --border: #354C5E;
     --tag: #2B3949;
-    --footer: #141618;
+    --footer: #0D1720;
     --accent-hover: #85B6E8;
     --on-accent: #10171E;
     --tag-text: #AED0F3;
@@ -147,7 +162,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 5;
-    background: var(--card);
+    background: var(--navigation);
     border-top: 3px solid var(--accent);
     border-bottom: 1px solid var(--border);
 }
@@ -229,6 +244,7 @@ header a:hover,
 
 /* Actions and technology labels */
 .button {
+    background: var(--button-surface, var(--card));
     display: inline-flex;
     align-items: center;
     justify-content: center;

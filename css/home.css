@@ -7,10 +7,64 @@
     visibility: hidden;
 }
 
+/* Both surfaces start at the top of main, keeping the pattern in phase. */
+main {
+    background: var(--page) var(--notebook-grid);
+}
+
 #about {
-    background: var(--card);
+    position: relative;
+    background: var(--intro) var(--notebook-grid);
     border-bottom: 1px solid var(--border);
     padding-block: clamp(2.5rem, 4.5vw, 4.25rem);
+}
+
+.registration {
+    position: absolute;
+    top: var(--registration-mark-inset);
+    left: var(--registration-mark-inset);
+    width: var(--registration-mark-size);
+    height: var(--registration-mark-size);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.registration.right {
+    left: calc(100% - var(--registration-mark-inset));
+}
+
+.registration.bottom {
+    top: calc(100% - var(--registration-mark-inset));
+}
+
+.registration::before,
+.registration::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background: var(--registration-mark-color);
+}
+
+.registration::before {
+    height: var(--registration-mark-thickness);
+}
+
+.registration::after {
+    width: var(--registration-mark-thickness);
+}
+
+@media (max-width: 78rem) {
+    #about {
+        --registration-mark-size: 22px;
+        --registration-mark-inset: 20px;
+    }
+}
+
+@media (max-width: 25rem) {
+    .registration {
+        display: none;
+    }
 }
 
 .intro {
@@ -46,6 +100,7 @@
 }
 
 .intro-actions {
+    --button-surface: var(--intro);
     display: flex;
     flex-wrap: wrap;
     gap: 0.875rem;
