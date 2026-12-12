@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100">
+
+    <style>
+        .disc {
+            fill: #F4F5F7;
+            stroke: #285F9E;
+        }
+
+        .letter {
+            fill: #285F9E;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .disc {
+                fill: #181A1C;
+                stroke: #6096D0;
+            }
+
+            .letter {
+                fill: #F0F2F4;
+            }
+        }
+    </style>
+
+    <defs>
+        <mask id="cutaway"
+              maskUnits="userSpaceOnUse"
+              x="0" y="0"
+              width="100" height="100">
+
+            <rect width="100" height="100"
+                  fill="white"/>
+
+            <path d="M20 82 L80 22"
+                  stroke="black"
+                  stroke-width="5"/>
+        </mask>
+    </defs>
+
+    <circle class="disc"
+            cx="50" cy="50"
+            r="46"
+            stroke-width="5"/>
+
+    <g transform="translate(3 0)">
+        <path class="letter"
+              d="M26 22 H48
+                 A28 28 0 0 1 48 78
+                 H26 Z
+                 M39 35 V65 H48
+                 A15 15 0 0 0 48 35 Z"
+              fill-rule="evenodd"
+              mask="url(#cutaway)"/>
+    </g>
+
+</svg>

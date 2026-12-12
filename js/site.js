@@ -1,10 +1,14 @@
 // Resolve links from this file so nested projects and local previews work alike.
 const portfolioUrl = new URL("../index.html", document.currentScript.src);
 const root = document.documentElement;
+const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
 
 function applyTheme(dark) {
     root.classList.toggle("dark-mode", dark);
     document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", String(dark));
+    if (favicon) {
+        favicon.href = new URL(`assets/images/favicon-${dark ? "dark" : "light"}.svg`, portfolioUrl).href;
+    }
 }
 
 // Restore the preference before the first paint.
@@ -12,6 +16,7 @@ try {
     applyTheme(localStorage.getItem("darkMode") === "enabled");
 } catch {
     // Storage may be unavailable in private or local browsing.
+    applyTheme(false);
 }
 
 function watchIntroName(heading) {
