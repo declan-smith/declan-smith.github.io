@@ -91,7 +91,7 @@ function renderHeader() {
 function renderFooter() {
     document.querySelector("footer").innerHTML = `
         <div class="container">
-            <h2>Get in Touch</h2>
+            <h2>Get in Contact</h2>
             <div class="contact-links">
                 <a href="mailto:declan.smith@unb.ca" aria-label="Email declan.smith@unb.ca">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
